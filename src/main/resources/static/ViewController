@@ -1,0 +1,43 @@
+package com.example.schoolmanager.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+
+import com.example.schoolmanager.model.Student;
+import com.example.schoolmanager.service.StudentService;
+
+@Controller
+public class ViewController {
+
+    private final StudentService service;
+
+    public ViewController(StudentService service) {
+        this.service = service;
+    }
+
+    @GetMapping("/students")
+    public String students(Model model) {
+
+        model.addAttribute("students", service.getAll());
+        model.addAttribute("student", new Student());
+
+        return "students";
+    }
+
+    // @PostMapping("/students/add")
+    // public String add(Student student) {
+
+    //     service.create(student);
+
+    //     return "redirect:/students";
+    // }
+
+    // @GetMapping("/delete/{id}")
+    // public String delete(@PathVariable Long id) {
+
+    //     service.delete(id);
+
+    //     return "redirect:/students";
+    // }
+}

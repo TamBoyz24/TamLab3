@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student List</title>
+    <!-- Optional: add some basic styling -->
+    <style>
+        table { border-collapse: collapse; width: 80%; margin: 20px auto; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+    </style>
+</head>
+<body>
+
+<h1 style="text-align: center;">Students Management</h1>
+
+<!-- Form to add new student -->
+<h2>Add New Student</h2>
+<form th:action="@{/add}" th:object="${student}" method="post">
+    <label>Name: <input type="text" th:field="*{name}" required></label><br>
+    <label>Age: <input type="number" th:field="*{age}" required></label><br>
+    <label>Major: <input type="text" th:field="*{major}" required></label><br>
+    <button type="submit">Add Student</button>
+</form>
+
+<hr>
+
+<!-- List of students -->
+<h2>All Students</h2>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Major</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr th:each="student : ${students}">
+            <td th:text="${student.id}"></td>
+            <td th:text="${student.name}"></td>
+            <td th:text="${student.age}"></td>
+            <td th:text="${student.major}"></td>
+            <td>
+                <a th:href="@{/delete/{id}(id=${student.id})}">Delete</a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+</body>
+</html>
